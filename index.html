@@ -1,0 +1,110 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Web Dev Quiz</title>
+<link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>🖥️ Web Dev Quiz</h1>
+  <p>Choose a topic and test your skills — 15 questions, 15 minutes</p>
+</header>
+
+<!-- MAIN LANDING -->
+<main id="landing">
+
+  <h2 style="margin-top:10px;">Pick a Topic</h2>
+
+  <div class="cards">
+    <!-- HTML -->
+    <div class="card html">
+      <div class="card-icon">HTML</div>
+      <h3>HTML</h3>
+      <p>Tags, forms, semantic elements and document structure.</p>
+      <button onclick="startQuiz('html')">Start Quiz →</button>
+    </div>
+    <!-- CSS -->
+    <div class="card css">
+      <div class="card-icon">CSS</div>
+      <h3>CSS</h3>
+      <p>Selectors, flexbox, grid, animations and responsive design.</p>
+      <button onclick="startQuiz('css')">Start Quiz →</button>
+    </div>
+    <!-- JS -->
+    <div class="card js">
+      <div class="card-icon">JS</div>
+      <h3>JavaScript</h3>
+      <p>Variables, functions, arrays, DOM and modern ES6 features.</p>
+      <button onclick="startQuiz('js')">Start Quiz →</button>
+    </div>
+  </div>
+
+  <!-- STUDENT RESULTS -->
+  <h2 class="results-title">🏆 Previous Students Results</h2>
+  <div class="bubbles" id="bubbles"></div>
+
+</main>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen">
+  <div class="quiz-wrap">
+
+    <div class="quiz-top">
+      <span class="topic-badge" id="topic-badge">HTML</span>
+      <span id="timer">15:00</span>
+    </div>
+
+    <div class="bar-wrap"><div id="timer-bar" class="html"></div></div>
+
+    <p class="progress-text" id="progress-text">Question 1 of 15</p>
+
+    <div id="timeout-msg">⏰ Time's up! Quiz auto-submitted.</div>
+
+    <div class="q-box">
+      <div class="q-num" id="q-num">Question 1 of 15</div>
+      <div class="q-text" id="q-text"></div>
+      <div id="options"></div>
+    </div>
+
+    <div class="nav-row">
+      <button id="prev-btn" onclick="prevQ()" disabled>← Previous</button>
+      <button id="next-btn" onclick="nextQ()">Next →</button>
+    </div>
+    <button id="quit-btn" onclick="quitQuiz()">✕ Quit Quiz</button>
+
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen">
+  <div class="result-wrap">
+    <div class="score-circle" id="score-circle">
+      <div class="big" id="score-big">0/15</div>
+      <div class="lbl">Your Score</div>
+    </div>
+    <h2 id="res-title">Well Done!</h2>
+    <p id="res-msg"></p>
+    <div class="stats-row">
+      <div class="stat"><div class="sv" id="s-correct">0</div><div class="sl">Correct</div></div>
+      <div class="stat"><div class="sv" id="s-wrong">0</div><div class="sl">Wrong</div></div>
+      <div class="stat"><div class="sv" id="s-pct">0%</div><div class="sl">Score</div></div>
+    </div>
+    <div class="result-btns">
+      <button id="retry-btn" onclick="retryQuiz()">↺ Try Again</button>
+      <button id="home-btn" onclick="goHome()">← Home</button>
+    </div>
+  </div>
+</div>
+
+<script src="./main.js">
+
+</script>
+</body>
+</html>
